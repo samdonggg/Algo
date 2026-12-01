@@ -1,14 +1,15 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.StringTokenizer;
-import java.util.TreeMap;
 
 public class Main {
     private static int N, K;
-    private static int[] A;
-    private static TreeMap<Integer, Integer> map;
+    private static int[] arr, sortArr;
+    private static Map<Integer, Integer> posMap;
 
     public static void main(String[] args) throws IOException {
         init();
@@ -19,8 +20,8 @@ public class Main {
         } else {
             StringBuilder ans = new StringBuilder();
 
-            for (int i=0; i<N; i++) {
-                ans.append(A[i]).append(" ");
+            for (int num : arr) {
+                ans.append(num).append(" ");
             }
 
             System.out.print(ans);
@@ -31,22 +32,21 @@ public class Main {
         int cnt = 0;
 
         for (int last=N-1; last>0; last--) {
-            Map.Entry<Integer, Integer> maxEntry = map.lastEntry();
-            int max = maxEntry.getKey();
-            int maxIdx = maxEntry.getValue();
+            int max = sortArr[last];
+            int maxIdx = posMap.get(max);
 
             if (last != maxIdx) {
-                int cur = A[last];
+                int cur = arr[last];
 
-                A[last] = max;
-                A[maxIdx] = cur;
-                map.put(max, last);
-                map.put(cur, maxIdx);
+                arr[last] = max;
+                arr[maxIdx] = cur;
+                posMap.put(max, last);
+                posMap.put(cur, maxIdx);
 
                 if (++cnt == K) return cnt;
             }
 
-            map.remove(max);
+            posMap.remove(max);
         }
 
         return cnt;
@@ -57,15 +57,19 @@ public class Main {
         StringTokenizer st = new StringTokenizer(br.readLine());
         N = Integer.parseInt(st.nextToken());
         K = Integer.parseInt(st.nextToken());
-        A = new int[N];
-        map = new TreeMap<>();
+        arr = new int[N];
+        sortArr = new int[N];
+        posMap = new HashMap<>();
 
         st = new StringTokenizer(br.readLine());
         for (int i=0; i<N; i++) {
-            A[i] = Integer.parseInt(st.nextToken());
-            map.put(A[i], i);
+            int num = Integer.parseInt(st.nextToken());
+            arr[i] = num;
+            sortArr[i] = num;
+            posMap.put(num, i);
         }
 
+        Arrays.sort(sortArr);
         br.close();
     }
 
